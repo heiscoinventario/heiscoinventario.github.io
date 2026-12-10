@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heisco Software — Batocera Inventory</title>
-  <link rel="icon" type="image/jpeg" href="assets/app_icon.png" />
+  <title>Batocera Inventory — Heisco Software</title>
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -95,7 +95,7 @@
 
     .brand-text span {
       font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--accent-cyan);
       text-transform: uppercase;
     }
@@ -349,9 +349,9 @@
     }
 
     .dev-signature-inline {
-      height: 26px;
-      filter: brightness(0) invert(1);
-      opacity: 0.85;
+      height: 28px;
+      filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(34, 211, 238, 0.4));
+      opacity: 0.92;
       margin-top: 10px;
     }
 
@@ -514,16 +514,16 @@
 
   <header>
     <div class="container nav-inner">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <img src="assets/app_icon.png" alt="Batocera Inventory Icon" class="brand-icon" />
         <div class="brand-text">
           <strong>HEISCO</strong>
-          <span>SOFTWARE</span>
+          <span>← SOFTWARE</span>
         </div>
       </a>
 
       <nav>
-        <a href="#home" class="hide-mobile" data-i18n="nav_home">Home</a>
+        <a href="index.html" class="hide-mobile" data-i18n="nav_portal">Heisco Home</a>
         <a href="#about" class="hide-mobile" data-i18n="nav_about">About Batocera</a>
         <a href="#screenshots" class="hide-mobile" data-i18n="nav_screens">Screenshots</a>
         <a href="#developer" class="hide-mobile" data-i18n="nav_dev">Developer</a>
@@ -542,7 +542,7 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <div class="badge" data-i18n="hero_badge">Official Developer Portal • Android & Retro Gaming</div>
+          <div class="badge" data-i18n="hero_badge">Heisco Software Product • Android & Retro Gaming</div>
           <h1 data-i18n="hero_title">BATOCERA INVENTORY</h1>
           <p class="subtitle" data-i18n="hero_subtitle">
             Your Retro Gaming Companion — Developed by Heisco Software. Manage ROMs, scrape artwork, organize wishlists, and sync via SSH.
@@ -552,8 +552,8 @@
               <span>▶</span>
               <span data-i18n="cta_play">Get it on Google Play</span>
             </a>
-            <a href="https://github.com/heiscoinventario" target="_blank" rel="noopener" class="btn btn-secondary">
-              <span data-i18n="cta_github">GitHub Profile</span>
+            <a href="index.html" class="btn btn-secondary">
+              <span data-i18n="cta_back">← Back to Heisco Software</span>
             </a>
           </div>
         </div>
@@ -604,9 +604,9 @@
               <span class="dev-location">📍 Colombia</span>
             </div>
             <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="dev_bio">
-              Independent software studio dedicated to building practical gaming utilities, offline companion apps, and catalog management tools for the retro emulation community.
+              Independent software studio led by a Systems Engineer with 10+ years of experience building custom apps, automation workflows, and offline inventory tools.
             </p>
-            <img src="assets/logo_heisco.png" alt="Heisco Signature" class="dev-signature-inline" />
+            <img src="assets/heisco_logo.png" alt="Heisco Signature" class="dev-signature-inline" />
           </div>
         </div>
       </div>
@@ -640,6 +640,7 @@
     <div class="container footer-inner">
       <span data-i18n="footer_copy">© 2026 Heisco Software. All rights reserved.</span>
       <div class="footer-links">
+        <a href="index.html" data-i18n="footer_home">Heisco Software Home</a>
         <a href="https://heiscoinventario.github.io/batocera-inventory-privacy/" target="_blank" rel="noopener" data-i18n="footer_privacy">Privacy Policy & Terms</a>
         <a href="app-ads.txt">app-ads.txt</a>
         <a href="https://play.google.com/apps/testing/com.heisco.inventario_batocera" target="_blank" rel="noopener" data-i18n="footer_testing">Closed Testing Opt-in</a>
@@ -655,16 +656,16 @@
   <script>
     const translations = {
       en: {
-        nav_home: "Home",
+        nav_portal: "Heisco Home",
         nav_about: "About Batocera",
         nav_screens: "Screenshots",
         nav_dev: "Developer",
         nav_support: "Support",
-        hero_badge: "Official Developer Portal • Android & Retro Gaming",
+        hero_badge: "Heisco Software Product • Android & Retro Gaming",
         hero_title: "BATOCERA INVENTORY",
         hero_subtitle: "Your Retro Gaming Companion — Developed by Heisco Software. Manage ROMs, scrape artwork, organize wishlists, and sync via SSH.",
         cta_play: "Get it on Google Play",
-        cta_github: "GitHub Profile",
+        cta_back: "← Back to Heisco Software",
         what_batocera_title: "What is Batocera?",
         what_batocera_body: "Batocera.linux is an open-source retro-gaming operating system that turns any PC, Raspberry Pi, or mini console into a dedicated emulation powerhouse without modifying your main system.",
         what_app_title: "What is Batocera Inventory?",
@@ -672,27 +673,28 @@
         screens_title: "App Preview",
         screens_desc: "Explore the interface in English and Spanish. Click any screenshot to enlarge.",
         dev_section_title: "About the Developer",
-        dev_bio: "Independent software studio dedicated to building practical gaming utilities, offline companion apps, and catalog management tools for the retro emulation community.",
+        dev_bio: "Independent software studio led by a Systems Engineer with 10+ years of experience building custom apps, automation workflows, and offline inventory tools.",
         admob_title: "AdMob app-ads.txt Verification",
         admob_desc: 'This official developer domain hosts the authorized digital sellers file at <a href="app-ads.txt" target="_blank">heiscoinventario.github.io/app-ads.txt</a>.',
         copy_btn: "Copy",
         admob_verified: "✔ Authorized AdMob Seller Record",
         footer_copy: "© 2026 Heisco Software. All rights reserved.",
+        footer_home: "Heisco Software Home",
         footer_privacy: "Privacy Policy & Terms",
         footer_testing: "Closed Testing Opt-in",
         footer_contact: "Contact"
       },
       es: {
-        nav_home: "Inicio",
+        nav_portal: "Inicio Heisco",
         nav_about: "Sobre Batocera",
         nav_screens: "Capturas",
         nav_dev: "Desarrollador",
         nav_support: "Soporte",
-        hero_badge: "Portal Oficial del Desarrollador • Android y Retro Gaming",
+        hero_badge: "Producto de Heisco Software • Android y Retro Gaming",
         hero_title: "INVENTARIO BATOCERA",
         hero_subtitle: "Tu compañero de juegos retro — Desarrollado por Heisco Software. Gestiona tus ROMs, descarga carátulas, organiza tu lista pendiente y sincroniza por SSH.",
         cta_play: "Disponible en Google Play",
-        cta_github: "Perfil de GitHub",
+        cta_back: "← Volver a Heisco Software",
         what_batocera_title: "¿Qué es Batocera?",
         what_batocera_body: "Batocera.linux es un sistema operativo de código abierto enfocado en retro-gaming que convierte cualquier PC, Raspberry Pi o mini consola en una estación de emulación sin modificar tu sistema principal.",
         what_app_title: "¿Qué es Inventario Batocera?",
@@ -700,12 +702,13 @@
         screens_title: "Vista previa de la aplicación",
         screens_desc: "Explora la interfaz en inglés y español. Haz clic en cualquier captura para ampliarla.",
         dev_section_title: "Sobre el Desarrollador",
-        dev_bio: "Estudio de desarrollo independiente dedicado a crear utilidades prácticas para jugadores, aplicaciones complementarias offline y herramientas de gestión para la comunidad de emulación retro.",
+        dev_bio: "Estudio de desarrollo independiente liderado por un Ingeniero de Sistemas con más de 10 años de experiencia creando apps a medida, automatización e inventarios offline.",
         admob_title: "Verificación AdMob app-ads.txt",
         admob_desc: 'Este dominio oficial del desarrollador aloja el archivo de vendedores autorizados en <a href="app-ads.txt" target="_blank">heiscoinventario.github.io/app-ads.txt</a>.',
         copy_btn: "Copiar",
         admob_verified: "✔ Registro de vendedor AdMob autorizado",
         footer_copy: "© 2026 Heisco Software. Todos los derechos reservados.",
+        footer_home: "Inicio Heisco Software",
         footer_privacy: "Política de Privacidad y Términos",
         footer_testing: "Unirse a Prueba Cerrada",
         footer_contact: "Contacto"
