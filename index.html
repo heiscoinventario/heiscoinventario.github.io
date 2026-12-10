@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heisco Software — Batocera Inventory</title>
+  <link rel="icon" type="image/jpeg" href="assets/app_icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09111e;
+      --bg-card: #111c2e;
+      --bg-card-hover: #16243b;
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-amber: rgba(245, 158, 11, 0.55);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-amber: #f59e0b;
+      --accent-green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.08), transparent 34%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 17, 30, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #0f1a2c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: #06101d;
+    }
+
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0b1322;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+    }
+
+    .hero-banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-banner-card img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .shot-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .shot-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+    }
+
+    .shot-item img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .dev-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .dev-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+
+    .dev-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .dev-meta h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .dev-location {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .dev-signature-inline {
+      height: 26px;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+
+    .admob-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(17, 28, 46, 0.96));
+      border: 1.5px solid var(--border-amber);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .admob-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .admob-box p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .admob-box a {
+      color: var(--accent-amber);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .admob-box a:hover {
+      text-decoration: underline;
+    }
+
+    .code-panel {
+      background: #080f1b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    code.ads-line {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: #f8fafc;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .verified-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 9, 17, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal img {
+      max-height: 88vh;
+      max-width: 92vw;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .two-col, .admob-box {
+        grid-template-columns: 1fr;
+      }
+      .screenshots-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      nav a.hide-mobile {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .screenshots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dev-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="assets/app_icon.jpg" alt="Batocera Inventory Icon" class="brand-icon" />
+        <div class="brand-text">
+          <strong>HEISCO</strong>
+          <span>SOFTWARE</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#home" class="hide-mobile" data-i18n="nav_home">Home</a>
+        <a href="#about" class="hide-mobile" data-i18n="nav_about">About Batocera</a>
+        <a href="#screenshots" class="hide-mobile" data-i18n="nav_screens">Screenshots</a>
+        <a href="#developer" class="hide-mobile" data-i18n="nav_dev">Developer</a>
+        <a href="app-ads.txt" class="hide-mobile">app-ads.txt</a>
+        <a href="mailto:heiscocorporation@gmail.com" data-i18n="nav_support">Support</a>
+
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-es" onclick="setLanguage('es')">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-i18n="hero_badge">Official Developer Portal • Android & Retro Gaming</div>
+          <h1 data-i18n="hero_title">BATOCERA INVENTORY</h1>
+          <p class="subtitle" data-i18n="hero_subtitle">
+            Your Retro Gaming Companion — Developed by Heisco Software. Manage ROMs, scrape artwork, organize wishlists, and sync via SSH.
+          </p>
+          <div class="cta-group">
+            <a href="https://play.google.com/store/apps/details?id=com.heisco.inventario_batocera" target="_blank" rel="noopener" class="btn btn-primary">
+              <span>▶</span>
+              <span data-i18n="cta_play">Get it on Google Play</span>
+            </a>
+            <a href="https://github.com/heiscoinventario" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span data-i18n="cta_github">GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-banner-card">
+          <img id="hero-feature-img" src="assets/feature_raw.jpg" alt="Batocera Inventory Banner" />
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container two-col">
+        <article class="card">
+          <h2 data-i18n="what_batocera_title">What is Batocera?</h2>
+          <p data-i18n="what_batocera_body">
+            Batocera.linux is an open-source retro-gaming operating system that turns any PC, Raspberry Pi, or mini console into a dedicated emulation powerhouse without modifying your main system.
+          </p>
+        </article>
+
+        <article class="card">
+          <h2 data-i18n="what_app_title">What is Batocera Inventory?</h2>
+          <p data-i18n="what_app_body">
+            A mobile utility built by Heisco Software to catalog your offline game library, download cover art, track pending ROMs in a wishlist, and connect directly to your Batocera device over SSH.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2 class="section-title" data-i18n="screens_title">App Preview</h2>
+        <p class="section-desc" data-i18n="screens_desc">
+          Explore the interface in English and Spanish. Click any screenshot to enlarge.
+        </p>
+
+        <div class="screenshots-grid" id="screenshots-grid"></div>
+      </div>
+    </section>
+
+    <section id="developer">
+      <div class="container">
+        <h2 class="section-title" data-i18n="dev_section_title">About the Developer</h2>
+        <div class="dev-card">
+          <img src="assets/app_icon.jpg" alt="Heisco Software" class="dev-avatar" />
+          <div>
+            <div class="dev-meta">
+              <h3>Heisco Software / Heisco Corporation</h3>
+              <span class="dev-location">📍 Colombia</span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="dev_bio">
+              Independent software studio dedicated to building practical gaming utilities, offline companion apps, and catalog management tools for the retro emulation community.
+            </p>
+            <img src="assets/logo_heisco.png" alt="Heisco Signature" class="dev-signature-inline" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admob">
+      <div class="container">
+        <div class="admob-box">
+          <div>
+            <h3 data-i18n="admob_title">AdMob app-ads.txt Verification</h3>
+            <p data-i18n="admob_desc">
+              This official developer domain hosts the authorized digital sellers file at
+              <a href="app-ads.txt" target="_blank">heiscoinventario.github.io/app-ads.txt</a>.
+            </p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>📄 app-ads.txt</span>
+              <button type="button" class="copy-btn" onclick="copyAdsLine()" data-i18n="copy_btn">Copy</button>
+            </div>
+            <code class="ads-line" id="ads-line">google.com, pub-8661177755685381, DIRECT, f08c47fec0942fa0</code>
+            <div class="verified-tag" data-i18n="admob_verified">✔ Authorized AdMob Seller Record</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Heisco Software. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://heiscoinventario.github.io/batocera-inventory-privacy/" target="_blank" rel="noopener" data-i18n="footer_privacy">Privacy Policy & Terms</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <a href="https://play.google.com/apps/testing/com.heisco.inventario_batocera" target="_blank" rel="noopener" data-i18n="footer_testing">Closed Testing Opt-in</a>
+        <a href="mailto:heiscocorporation@gmail.com" data-i18n="footer_contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Screenshot preview" />
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_about: "About Batocera",
+        nav_screens: "Screenshots",
+        nav_dev: "Developer",
+        nav_support: "Support",
+        hero_badge: "Official Developer Portal • Android & Retro Gaming",
+        hero_title: "BATOCERA INVENTORY",
+        hero_subtitle: "Your Retro Gaming Companion — Developed by Heisco Software. Manage ROMs, scrape artwork, organize wishlists, and sync via SSH.",
+        cta_play: "Get it on Google Play",
+        cta_github: "GitHub Profile",
+        what_batocera_title: "What is Batocera?",
+        what_batocera_body: "Batocera.linux is an open-source retro-gaming operating system that turns any PC, Raspberry Pi, or mini console into a dedicated emulation powerhouse without modifying your main system.",
+        what_app_title: "What is Batocera Inventory?",
+        what_app_body: "A mobile utility built by Heisco Software to catalog your offline game library, download cover art, track pending ROMs in a wishlist, and connect directly to your Batocera device over SSH.",
+        screens_title: "App Preview",
+        screens_desc: "Explore the interface in English and Spanish. Click any screenshot to enlarge.",
+        dev_section_title: "About the Developer",
+        dev_bio: "Independent software studio dedicated to building practical gaming utilities, offline companion apps, and catalog management tools for the retro emulation community.",
+        admob_title: "AdMob app-ads.txt Verification",
+        admob_desc: 'This official developer domain hosts the authorized digital sellers file at <a href="app-ads.txt" target="_blank">heiscoinventario.github.io/app-ads.txt</a>.',
+        copy_btn: "Copy",
+        admob_verified: "✔ Authorized AdMob Seller Record",
+        footer_copy: "© 2026 Heisco Software. All rights reserved.",
+        footer_privacy: "Privacy Policy & Terms",
+        footer_testing: "Closed Testing Opt-in",
+        footer_contact: "Contact"
+      },
+      es: {
+        nav_home: "Inicio",
+        nav_about: "Sobre Batocera",
+        nav_screens: "Capturas",
+        nav_dev: "Desarrollador",
+        nav_support: "Soporte",
+        hero_badge: "Portal Oficial del Desarrollador • Android y Retro Gaming",
+        hero_title: "INVENTARIO BATOCERA",
+        hero_subtitle: "Tu compañero de juegos retro — Desarrollado por Heisco Software. Gestiona tus ROMs, descarga carátulas, organiza tu lista pendiente y sincroniza por SSH.",
+        cta_play: "Disponible en Google Play",
+        cta_github: "Perfil de GitHub",
+        what_batocera_title: "¿Qué es Batocera?",
+        what_batocera_body: "Batocera.linux es un sistema operativo de código abierto enfocado en retro-gaming que convierte cualquier PC, Raspberry Pi o mini consola en una estación de emulación sin modificar tu sistema principal.",
+        what_app_title: "¿Qué es Inventario Batocera?",
+        what_app_body: "Una herramienta móvil creada por Heisco Software para catalogar tu biblioteca offline de juegos, descargar carátulas, llevar una lista de ROMs pendientes y conectarte por SSH a tu dispositivo Batocera.",
+        screens_title: "Vista previa de la aplicación",
+        screens_desc: "Explora la interfaz en inglés y español. Haz clic en cualquier captura para ampliarla.",
+        dev_section_title: "Sobre el Desarrollador",
+        dev_bio: "Estudio de desarrollo independiente dedicado a crear utilidades prácticas para jugadores, aplicaciones complementarias offline y herramientas de gestión para la comunidad de emulación retro.",
+        admob_title: "Verificación AdMob app-ads.txt",
+        admob_desc: 'Este dominio oficial del desarrollador aloja el archivo de vendedores autorizados en <a href="app-ads.txt" target="_blank">heiscoinventario.github.io/app-ads.txt</a>.',
+        copy_btn: "Copiar",
+        admob_verified: "✔ Registro de vendedor AdMob autorizado",
+        footer_copy: "© 2026 Heisco Software. Todos los derechos reservados.",
+        footer_privacy: "Política de Privacidad y Términos",
+        footer_testing: "Unirse a Prueba Cerrada",
+        footer_contact: "Contacto"
+      }
+    };
+
+    function renderScreenshots(lang) {
+      const grid = document.getElementById("screenshots-grid");
+      const folder = lang === "es"
+        ? "assets/Español - captures_playstore"
+        : "assets/Ingles - capturas_playstore";
+
+      grid.innerHTML = "";
+      for (let i = 1; i <= 6; i++) {
+        const src = `${folder}/Imagen ${i}.png`;
+        const item = document.createElement("div");
+        item.className = "shot-item";
+        item.onclick = () => openLightbox(src);
+        item.innerHTML = `<img src="${src}" alt="Screenshot ${i}" loading="lazy" />`;
+        grid.appendChild(item);
+      }
+    }
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      const banner = document.getElementById("hero-feature-img");
+      banner.src = lang === "es" ? "assets/feature_raw_es.jpg" : "assets/feature_raw.jpg";
+
+      renderScreenshots(lang);
+    }
+
+    function copyAdsLine() {
+      const text = document.getElementById("ads-line").textContent;
+      navigator.clipboard.writeText(text);
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    const initialLang = navigator.language && navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+    setLanguage(initialLang);
+  </script>
+</body>
+</html>
