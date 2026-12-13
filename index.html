@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Heisco Software — Ingeniería de Software & Soluciones a la Medida</title>
+  <meta name="description" content="En Heisco Software desarrollamos aplicaciones móviles, automatización de procesos y sistemas de inventario a la medida en Colombia." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Heisco Software",
+    "url": "https://heiscoinventario.github.io/"
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/app_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -875,8 +884,7 @@
       navigator.clipboard.writeText(text);
     }
 
-    const initialLang = navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "es";
-    setLanguage(initialLang);
+    setLanguage("es");
   </script>
 </body>
 </html>
